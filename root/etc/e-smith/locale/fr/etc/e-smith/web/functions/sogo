@@ -1,0 +1,60 @@
+<lexicon lang="fr">
+    <entry>
+        <base>Groupware</base>
+        <trans>Logiciel de groupe de travail SOGo</trans>
+    </entry>
+    <entry>
+        <base>FORM_TITLE</base>
+        <trans>Réglages de SOGo</trans>
+    </entry>
+    <entry>
+        <base>STATUS_DESC</base>
+        <trans>Vous pouvez désactiver le service</trans>
+    </entry>
+    <entry>
+        <base>STATUS</base>
+        <trans>État</trans>
+    </entry>
+    <entry>
+        <base>SEND_ACL_MAIL_DESC</base>
+        <trans>Quand un utilisateur donne des droits (sur un agenda ou un carnet d'adresses), SOGo peut prévenir automatiquement les personnes concernées que de nouvelles données sont disponibles, en leurs envoyant un courriel. Voulez-vous activer cette fonctionnalité ?</trans>
+    </entry>
+    <entry>
+        <base>SEND_ACL_MAIL</base>
+        <trans>Notification de modifications dans les droits d'accès</trans>
+    </entry>
+    <entry>
+        <base>AUX_ACCOUNTS_DESC</base>
+        <trans>Si cette fonctionnalité est activée, les utilisateurs peuvent s'abonner aux comptes IMAP externes. Ils pourront configurer tous leurs comptes de messagerie depuis l'interface Web. Aimeriez-vous activer cette fonctionnalité ?</trans>
+    </entry>
+    <entry>
+        <base>AUX_ACCOUNTS</base>
+        <trans>Comptes externes</trans>
+    </entry>
+    <entry>
+        <base>PUBLIC_ACCESS_DESC</base>
+        <trans>Si cette fonctionnalité est activée, les utilisateurs peuvent partager publiquement certaines ressources (sans authentification). Aimeriez-vous activer cette fonctionnalité ?</trans>
+    </entry>
+    <entry>
+        <base>PUBLIC_ACCESS</base>
+        <trans>Accès public</trans>
+    </entry>
+   <entry>
+        <base>ACTIVE_SYNC_ACCESS_DESC</base>
+        <trans>Si cette fonctionnalité est activée, les utilisateurs peuvent utiliser le service de synchronisation active. Aimeriez-vous activer cette fonctionnalité ?</trans>
+    </entry>
+    <entry>
+        <base>ACTIVE_SYNC_ACCESS</base>
+        <trans>Synchronisation active</trans>
+    </entry>
+    
+       <entry>
+        <base>SEND_APPOINTEMENT_EMAIL_ALARM_DESC</base>
+        <trans>Si cette fonctionnalité est activée, les utilisateurs peuvent recevoir des alarmes par courriel avant que leurs rendez-vous soient inscrits dans l'agenda. Aimeriez-vous activer cette fonctionnalité ?</trans>
+    </entry>
+    <entry>
+        <base>SEND_EMAIL_ALARM</base>
+        <trans>Alertes par courriel avant rendez-vous</trans>
+    </entry>    
+
+</lexicon>
