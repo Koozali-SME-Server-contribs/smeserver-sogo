@@ -1,7 +1,7 @@
 # $Id$
 %define name smeserver-sogo
 %define version 1.6
-%define release 4
+%define release 5
 
 Name: %{name}
 Version: %{version}
@@ -18,13 +18,13 @@ Epoch: 9
 BuildRequires:	e-smith-devtools
 Requires:	smeserver-release >= 10
 Requires:	e-smith-ldap
-Requires:	sogo >= 5.8.0
+Requires:	sogo >= 5.12.0
 Requires:	sogo-tool
 Requires:	memcached
 Requires:	sogo-activesync
-Requires: 	sope49-gdl1-mysql
+Requires: 	sope-gdl1-mysql 
 Requires: 	sogo-ealarms-notify
-Requires: 	python-memcached
+Requires: 	python3-memcached
 Requires:       smeserver-dovecot-extras
 %description
 SME Server module for SOGo groupware.
@@ -55,47 +55,22 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %post
-
-if [ $1 == 1 ]; then #first install
-    /etc/e-smith/events/actions/initialize-default-databases &> /dev/null
-    /sbin/e-smith/expand-template \
-        /etc/e-smith/sql/init/30sogo_mysql_create_database
-    /sbin/e-smith/expand-template \
-        /etc/e-smith/sql/init/31sogo_mysql_update_privileges
-    /sbin/e-smith/expand-template \
-        /var/lib/sogo/smeserver/sogo_mysql_update_privileges.sql
-    /sbin/e-smith/expand-template \
-        /etc/e-smith/sql/init/31sogo_upgrade
-    /sbin/e-smith/expand-template \
-       /etc/e-smith/sql/init/32sogo_upgrade_2.3
-    /sbin/service mysql.init start
-    /sbin/e-smith/signal-event sogo-modify
-elif [ $1 -gt 1 ]; then #update
-    /sbin/e-smith/expand-template \
-        /etc/e-smith/sql/init/31sogo_upgrade
-    /sbin/e-smith/expand-template \
-       /etc/e-smith/sql/init/32sogo_upgrade_2.3
-    /sbin/service mysql.init start
-    /etc/e-smith/events/actions/initialize-default-databases &> /dev/null || :
-    /sbin/e-smith/signal-event sogo-modify || :
-fi
-
 # set sogo password
 /bin/cat /etc/openldap/ldap.pw | /usr/bin/passwd sogo --stdin &> /dev/null || :
 
 
 %postun
-if [ $1 = 1 ]; then
-    /etc/e-smith/events/actions/initialize-default-databases &> /dev/null || :
-    /sbin/e-smith/signal-event sogo-modify || :
-fi
-
-
 
 %files -f %{name}-%{version}-%{release}-filelist
 
 
 %changelog
+* Fri Jun 12 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-5.sme
+- import to SME11
+- tidy spec and populate update event
+- fix requirements
+- rework mysql /user  inti
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 1.6-4.sme
 - Roll up patches and move to git repo [SME: 12338]
 

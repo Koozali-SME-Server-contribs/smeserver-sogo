@@ -12,5 +12,12 @@ if [ -z "$USER" ]; then
     exit 1
 fi
 
+# SOGo is set to the short_username, if using a domain account, strip the domaine
+if ($USER =~ /@/) {
+    $USER = (split(/@/, $USER))[0];
+}
+
+# user is unknown by SOGo when SOGo service has never been used.
+# command will still exit 0.
 su -l -s /bin/bash sogo -c "/usr/sbin/sogo-tool remove $USER"  > /dev/null 2>&1
 

@@ -1,3 +1,0 @@
-#! /bin/sh
-
-exec mysql < /var/lib/sogo/smeserver/sogo_mysql_update_privileges.sql

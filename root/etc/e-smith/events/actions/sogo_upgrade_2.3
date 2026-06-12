@@ -5,9 +5,9 @@
 # http://www.sogo.nu/bugs/view.php?id=3175
 # the field length was actually changed in v2.2.18
 
-for TABLE in $(/usr/bin/mysql sogo -s -e "select SUBSTRING_INDEX(c_quick_location, '/', -1) from sogo_folder_info where c_path3 = 'Calendar';"); do
-/usr/bin/mysql sogo -e "ALTER TABLE $TABLE MODIFY c_partstates mediumtext;"
-/usr/bin/mysql sogo <<EOF
+for TABLE in $(/usr/bin/mariadb sogo -s -e "select SUBSTRING_INDEX(c_quick_location, '/', -1) from sogo_folder_info where c_path3 = 'Calendar';"); do
+/usr/bin/mariadb sogo -e "ALTER TABLE $TABLE MODIFY c_partstates mediumtext;"
+/usr/bin/mariadb sogo <<EOF
 DELIMITER ;;
 CREATE PROCEDURE upgrade_230()
 BEGIN

@@ -1,4 +1,10 @@
+#!/bin/bash
+
+tmp=`/bin/mktemp -d --suffix sogo`
+/bin/chown root:sogo $tmp
 mkdir /home/e-smith/sogo &> /dev/null
-/usr/sbin/sogo-tool backup /tmp/backup ALL &> /dev/null
-tar cvzf /home/e-smith/sogo/backup.tgz -C /tmp/ backup &> /dev/null
-rm -rf /tmp/backup  &> /dev/null
+/usr/sbin/sogo-tool backup $tmp ALL &> /dev/null
+/bin/tar cvzf /home/e-smith/sogo/backup.tgz -C $tmp . &> /dev/null
+rm -rf $tmp  &> /dev/null
+/bin/chown root:root /home/e-smith/sogo/backup.tgz
+/bin/chmod 640 /home/e-smith/sogo/backup.tgz
