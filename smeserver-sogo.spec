@@ -1,7 +1,7 @@
 # $Id$
 %define name smeserver-sogo
 %define version 1.6
-%define release 5
+%define release 6
 
 Name: %{name}
 Version: %{version}
@@ -65,6 +65,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Sat Aug 08 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-6.sme
+- fix failure to delete user
+
 * Fri Jun 12 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-5.sme
 - import to SME11
 - tidy spec and populate update event
